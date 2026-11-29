@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara Sharma Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap">
+<style>
+/* VOICE occasion, hushed and formal: a planner's portfolio in an old-money register, per the person's ask
+   IDEA a bound trading ledger from a heritage outfitter: ruled pages, repp-stripe ribbon, brass hairlines
+   PICTURE a monogram crest over a repp-stripe band; below, working ledgers (trading desk, seasonality, valuation)
+   COLOUR ivory ground, blazer navy ink, burgundy accent, brass hairlines; night is navy with ivory ink
+   TYPE Cormorant Garamond display + EB Garamond text
+   LAYOUT hero: name and crest across the top, stripe band full width; tools are inputs beside a large live result; stack under 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ece6d8,#0c1a2e);--paper:light-dark(#f6f2e9,#12233b);--ink:light-dark(#0e1e36,#ece6d8);
+--soft:light-dark(#4b5566,#b5b0a4);--rule:light-dark(#d6ccb6,#26374f);--brass:light-dark(#a98552,#c9a874);
+--wine:light-dark(#5e1c1f,#d59a92);--navy:light-dark(#0e1e36,#ece6d8);--green:light-dark(#24402f,#9cc2a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,88px);font-weight:700}
+h2{font-size:clamp(32px,4.4vw,46px)}
+h3{font-size:24px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--green);text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font:600 22px "Cormorant Garamond",serif;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:16px;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{color:var(--wine)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .role{font:italic 500 clamp(22px,2.6vw,30px) "Cormorant Garamond",serif;color:var(--green);margin:14px 0 18px}
+.hero .lede{font-size:19px;color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:16px}
+.crest{width:100%;max-width:380px;justify-self:center;aspect-ratio:1}
+.stripe{height:40px;background:repeating-linear-gradient(-45deg,#0e1e36 0 20px,#ece6d8 20px 24px,#24402f 24px 38px,#ece6d8 38px 42px,#5e1c1f 42px 46px,#ece6d8 46px 50px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--brass)}
+.sec-head p{color:var(--soft);margin:0}
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums}
+.ledger th,.ledger td{padding:11px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.ledger th{font-weight:500;color:var(--soft);font-size:15px;border-bottom:1px solid var(--brass)}
+.ledger td.n{font:600 26px "Cormorant Garamond",serif;white-space:nowrap;color:var(--green)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,3vw,40px);background:var(--paper);border:1px solid var(--rule);padding:clamp(18px,3vw,32px)}
+.ctrl{display:grid;gap:16px;align-content:start}
+.ctrl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:16px}
+.ctrl output{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--brass)}
+input[type=range]::-moz-range-track{height:2px;background:var(--brass)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--navy);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--brass);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--navy);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--brass)}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;background:transparent;color:var(--ink);border:1px solid var(--brass);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--brass) 14%,transparent)}
+button[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.big{font:700 clamp(44px,6vw,68px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.sub{color:var(--soft);font-size:16px}
+.pos{color:var(--green)}.neg{color:var(--wine)}
+.bars{display:grid;gap:10px;margin-top:18px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:16px}
+.track{position:relative;height:18px;border-left:1px solid var(--rule)}
+.track i{position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--brass)}
+.track span{position:absolute;top:2px;bottom:2px}
+.bar output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);font-style:italic;margin-top:14px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "EB Garamond",Georgia,serif;fill:var(--soft);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.grid{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.grid th,.grid td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+.grid th{color:var(--soft);font-weight:500}
+.grid td.hl{background:var(--navy);color:var(--bg);font-weight:600}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-bottom:6px}
+.ctrl .two label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:15px;color:var(--soft)}
+.two input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary b{font:600 25px "Cormorant Garamond",serif}
+summary em{color:var(--soft);font-size:16px}
+summary span{white-space:nowrap;color:var(--brass);font-size:16px}
+details ul{margin:0 0 18px;padding-left:1.1em;max-width:72ch}
+details li{margin-bottom:6px}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.creds h3{margin-bottom:8px;color:var(--green)}
+footer{background:var(--navy);color:var(--bg)}
+footer a{color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.collage{position:relative;width:100%;max-width:440px;aspect-ratio:440/520;justify-self:center}
+.collage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tagwrap{position:absolute;left:52%;top:-2%;width:36%;transform-origin:50% 0;animation:breeze 7s ease-in-out infinite}
+.ribbon{display:block;position:relative;z-index:2;margin:0 auto -30px;width:9px;height:clamp(60px,15vw,90px);background:linear-gradient(90deg,#e9dfc6,#fbf6e8 45%,#d9cba8);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tag{position:relative;margin-top:0;background:#f6f0e1;color:#1b1b1b;aspect-ratio:1/1.95;padding:20% 8% 9%;text-align:center;box-shadow:0 14px 24px -10px rgba(14,30,54,.45),0 2px 4px rgba(14,30,54,.15);animation:flutter 3.5s ease-in-out infinite;transform-origin:50% 0;display:grid;align-content:space-between}
+.tag:before{content:"";position:absolute;top:5%;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.tag .tn{font:600 clamp(11px,1.4vw,14px) "Cormorant Garamond",serif;letter-spacing:.22em;line-height:1.5}
+.tag svg{width:62%;margin:4% auto;display:block}
+.tag .sc{font:clamp(15px,1.9vw,21px)/1.15 "Pinyon Script",cursive}
+.tag .lk{font:clamp(14px,1.7vw,18px) "Pinyon Script",cursive}
+@keyframes breeze{0%{rotate:-3deg}17%{rotate:4.5deg}33%{rotate:-1.5deg}50%{rotate:3.2deg}68%{rotate:-4deg}84%{rotate:1.2deg}100%{rotate:-3deg}}
+@keyframes flutter{0%,100%{transform:perspective(500px) rotateY(0) skewY(0)}40%{transform:perspective(500px) rotateY(10deg) skewY(.6deg)}70%{transform:perspective(500px) rotateY(-6deg) skewY(-.4deg)}}
+@media(prefers-reduced-motion:reduce){.tagwrap,.tag{animation:none}}
+.interlude{height:clamp(150px,20vw,220px);background:var(--bg)}
+.interlude svg{width:100%;height:100%;display:block}
+body{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 3%,transparent) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 2.5%,transparent) 0 1px,transparent 1px 5px)}
+@media(max-width:860px){.hero,.tool,.sec-head,footer .wrap{grid-template-columns:minmax(0,1fr)}.collage{max-width:330px;order:-1}.creds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{font-size:15px}.bar{grid-template-columns:6em minmax(0,1fr) 4.8em}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.track span{transition:left .35s ease,width .35s ease}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>S. Sharma</b><a href="#record">Record</a><a href="#trading">Trading desk</a><a href="#season">Seasonality</a><a href="#valuation">Valuation</a><a href="#career">Career</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Sara Sharma</h1>
+    <p class="role">Business planning and commercial analysis</p>
+    <p class="lede">I read demand early: what is selling, why it is selling, and what next week should look like. I build the forecasts, Excel models and dashboards behind those answers, and explain them plainly.</p>
+    <div class="meta"><span>sarasharma2827@gmail.com</span><span>+91 74278 98175</span><a href="https://www.linkedin.com/in/sharmasara">LinkedIn</a></div>
+  </div>
+  <div class="collage" aria-label="Collage of a regatta, linen and satin swatches, and a hang tag reading Sara Sharma, Portfolio, Collection Autumn 2026, Look 01">
+    <svg viewBox="0 0 440 520" aria-hidden="true">
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a63"/><stop offset="1" stop-color="#0a1a33"/></linearGradient>
+        <linearGradient id="sat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5c8c"/><stop offset=".45" stop-color="#1b345c"/><stop offset=".7" stop-color="#4c6d9c"/><stop offset="1" stop-color="#152a4b"/></linearGradient>
+        <linearGradient id="sail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf8ef"/><stop offset="1" stop-color="#cfc8b6"/></linearGradient>
+        <pattern id="lin" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#efe7d4"/><path d="M0 .5H4M.5 0V4" stroke="#d8ccb0" stroke-width=".7"/></pattern>
+        <g id="boat"><path d="M0 0 L0 -92 L34 0Z" fill="url(#sail)"/><path d="M-4 -6 L-4 -70 L-30 -6Z" fill="#e9e3d4"/><path d="M-36 2 L44 2 L36 10 L-28 10Z" fill="#f3efe5"/><path d="M-36 2 L44 2 L42 5 L-34 5Z" fill="#2a3b52"/></g>
+        <g id="pin"><circle r="5" fill="#b8955c"/><circle r="5" fill="none" stroke="#7d6235" stroke-width="1"/><circle cx="-1.5" cy="-1.5" r="1.6" fill="#f3dfb0"/></g>
+      </defs>
+      <rect x="20" y="70" width="230" height="330" fill="url(#sea)"/>
+      <g stroke="#cfe0f2" stroke-opacity=".35" fill="none"><path d="M30 330q20-6 40 0t40 0 40 0 40 0 40 0"/><path d="M40 360q20-6 40 0t40 0 40 0 40 0"/><path d="M30 385q20-6 40 0t40 0 40 0 40 0 40 0"/><path d="M50 300q16-5 32 0t32 0 32 0"/></g>
+      <use href="#boat" transform="translate(70 330) scale(1.15)"/><use href="#boat" transform="translate(160 300) scale(.85)"/><use href="#boat" transform="translate(205 250) scale(.55)"/><use href="#boat" transform="translate(110 215) scale(.45)"/>
+      <rect x="210" y="300" width="200" height="190" fill="url(#sat)"/>
+      <path d="M210 330 C260 360 300 300 410 350 M230 490 C260 420 320 470 360 400" stroke="#8fa9cc" stroke-opacity=".45" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path id="sw1" d="M0 0 l6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 l-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6 l-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4 l4-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6Z" fill="url(#lin)" transform="translate(150 40) rotate(4)" filter="drop-shadow(0 3px 3px rgba(0,0,0,.18))"/>
+      <use href="#sw1" transform="translate(240 380) rotate(-8)"/>
+      <use href="#pin" x="182" y="48"/><use href="#pin" x="384" y="400"/>
+      <g transform="translate(0 440) rotate(-2)" filter="drop-shadow(0 3px 4px rgba(0,0,0,.2))"><rect width="200" height="64" fill="#f7f2e6" stroke="#c9bb98"/><rect x="5" y="5" width="190" height="54" fill="none" stroke="#8a7a58" stroke-dasharray="3 3"/>
+        <text x="100" y="27" text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs" style="font:600 15px 'Cormorant Garamond',serif;letter-spacing:.2em;fill:#1b2a42;stroke:none">SARA SHARMA</text>
+        <text x="100" y="47" text-anchor="middle" textLength="170" lengthAdjust="spacingAndGlyphs" style="font:600 10px 'EB Garamond',serif;fill:#1b2a42;stroke:none">PLANNING · ANALYSIS · MMXXVI</text></g>
+    </svg>
+    <div class="tagwrap"><span class="ribbon"></span>
+      <div class="tag">
+        <div class="tn">SARA SHARMA<br>PORTFOLIO</div>
+        <svg viewBox="0 0 100 160" aria-hidden="true" class="fig-ill">
+          <defs><linearGradient id="gown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2736"/><stop offset="1" stop-color="#3a4357"/></linearGradient></defs>
+          <path d="M44 14 C42 24 41 34 44 40 L56 40 C59 34 58 24 56 14Z" fill="#3b2a22"/>
+          <ellipse cx="50" cy="17" rx="6" ry="7.5" fill="#ecd3bc"/>
+          <path d="M43.5 15 C44 7 56 7 56.5 15 C54 11 46 11 43.5 15Z" fill="#1f2736"/>
+          <rect x="48.3" y="23.5" width="3.4" height="5" fill="#e2c4aa"/>
+          <path d="M41 29 C46 27 54 27 59 29 L57 58 L43 58Z" fill="#1c2230"/>
+          <g fill="#b9b2a3"><circle cx="46" cy="36" r=".9"/><circle cx="52" cy="34" r=".8"/><circle cx="49" cy="41" r=".9"/><circle cx="54" cy="44" r=".8"/><circle cx="46" cy="47" r=".8"/><circle cx="51" cy="51" r=".9"/><circle cx="55" cy="38" r=".7"/></g>
+          <path d="M41 30 C37 40 36 50 37 62" stroke="#2c3446" stroke-opacity=".55" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M59 30 C63 40 64 50 63 62" stroke="#2c3446" stroke-opacity=".55" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M43 57 C34 80 22 118 14 146 C30 152 46 148 52 151 C62 147 76 153 88 146 C79 118 66 80 57 57Z" fill="url(#gown)" opacity=".92"/>
+          <path d="M44 58 C30 86 16 120 8 140 C24 150 36 141 48 149 C40 120 44 88 49 60Z" fill="#2b3447" opacity=".35"/>
+          <path d="M56 58 C70 86 84 118 93 138 C80 150 68 142 56 150 C62 120 58 88 52 60Z" fill="#2b3447" opacity=".35"/>
+          <path d="M47 60 C46 90 44 122 42 148 M53 60 C55 92 58 124 60 149" stroke="#56607a" stroke-opacity=".35" fill="none"/>
+          <path d="M45 150 l1 7 M55 150 l-1 7" stroke="#1c2230" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div><div class="sc">Collection<br>Autumn 2026</div><div class="lk">Look 01</div></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="band" id="record"><div class="wrap">
+  <div class="sec-head"><h2>The record, in figures</h2><p>Five internships across government, research and industry, kept as a planner keeps a ledger: each figure with the place it was earned.</p></div>
+  <div class="scroll"><table class="ledger">
+    <thead><tr><th>Figure</th><th>What it measures</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td class="n">900K+</td><td>records across 16 government datasets, standardised into one consistent source</td><td>NITI Aayog</td></tr>
+      <tr><td class="n">36</td><td>States and Union Territories analysed over 2017 to 2022 for regional patterns</td><td>NITI Aayog</td></tr>
+      <tr><td class="n">350+</td><td>datasets curated and quality-checked in two weeks</td><td>IIT Bombay</td></tr>
+      <tr><td class="n">15%</td><td>reduction in energy consumption reported by the project I prepared data for</td><td>Inferrix</td></tr>
+      <tr><td class="n">4th</td><td>of 180 finalist teams, from 7,200 entrants</td><td>HackIIITD 2026</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="trading" style="background:var(--paper)"><div class="wrap">
+  <div class="sec-head"><h2>The trading desk</h2><p>A store's week decomposed the way a B&amp;M planner reads it: sales = traffic × conversion × UPT × AUR. Move a driver and see sales against plan, and which driver explains the gap.</p></div>
+  <div class="tool" style="background:var(--bg)">
+    <div class="ctrl">
+      <div class="chips" role="group" aria-label="Scenarios">
+        <button data-s="plan" aria-pressed="false">On plan</button><button data-s="wet" aria-pressed="false">Wet weekend</button><button data-s="tour" aria-pressed="true">Tourist peak</button><button data-s="promo" aria-pressed="false">Promotion week</button>
+      </div>
+      <label for="t">Traffic (visitors)<output id="to"></output><input type="range" id="t" min="6000" max="16000" step="100"></label>
+      <label for="c">Conversion<output id="co"></output><input type="range" id="c" min="8" max="24" step=".1"></label>
+      <label for="u">UPT (units per transaction)<output id="uo"></output><input type="range" id="u" min="1.2" max="2.6" step=".01"></label>
+      <label for="a">AUR (average unit retail)<output id="ao"></output><input type="range" id="a" min="60" max="160" step="1"></label>
+    </div>
+    <div>
+      <div class="sub">Week sales</div>
+      <div class="big" id="sales"></div>
+      <div class="sub" id="vs"></div>
+      <div class="bars" id="bars" aria-live="polite"></div>
+      <p class="note">Sample store and figures for illustration, not Ralph Lauren data. Plan: 10,000 visitors, 14% conversion, 1.8 UPT, £95 AUR. Variance is split across drivers by log contribution.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="interlude" aria-hidden="true"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice">
+  <rect x="0" y="0" width="1200" height="220" fill="var(--bg)"/>
+  <rect x="80" y="30" width="300" height="170" fill="url(#sea)" transform="rotate(-1.5 230 115)"/>
+  <use href="#boat" transform="translate(150 175)"/><use href="#boat" transform="translate(250 160) scale(.7)"/><use href="#boat" transform="translate(320 140) scale(.45)"/>
+  <rect x="420" y="50" width="240" height="140" fill="url(#sat)" transform="rotate(2 540 120)"/>
+  <use href="#sw1" transform="translate(600 30) rotate(-6) scale(1.2)"/><use href="#pin" x="640" y="40"/>
+  <g transform="translate(740 80) rotate(1.5)"><rect width="220" height="64" fill="#f7f2e6" stroke="#c9bb98"/><rect x="5" y="5" width="210" height="54" fill="none" stroke="#8a7a58" stroke-dasharray="3 3"/><text x="110" y="38" text-anchor="middle" style="font:italic 26px 'Pinyon Script',cursive;fill:#1b2a42;stroke:none">Plan, measure, refine</text></g>
+  <rect x="1000" y="40" width="160" height="150" fill="url(#lin)" transform="rotate(-3 1080 115)"/><use href="#pin" x="1080" y="52"/>
+</svg></div>
+<section class="band" id="season"><div class="wrap">
+  <div class="sec-head"><h2>Reading seasonality before the peak</h2><p>Peaks are planned, not discovered. Using the classic public airline-passengers series (1949 to 1960), the same kind of demand data I forecast at Fluentgrid, the page separates trend from season and projects the next year.</p></div>
+  <div class="tool">
+    <div class="ctrl">
+      <div class="chips" role="group" aria-label="Chart view">
+        <button data-v="all" aria-pressed="true">Actual, trend and forecast</button><button data-v="idx" aria-pressed="false">Seasonal index</button>
+      </div>
+      <div><div class="sub">Peak month, average index</div><div class="big" id="peak"></div><div class="sub" id="peakTxt"></div></div>
+      <div><div class="sub">Projected 1961 total</div><div class="big" id="fcTot" style="font-size:clamp(36px,4.6vw,52px)"></div><div class="sub">thousand passengers</div></div>
+      <p class="note">Method shown here: centred 12-month moving average for trend, multiplicative seasonal index, linear trend projection. My Fluentgrid work used SARIMAX; this simpler method is recreated for the page.</p>
+    </div>
+    <div class="fig" id="sfig"><svg id="schart" role="img" aria-label="Monthly airline passengers with trend and forecast"></svg></div>
+  </div>
+</div></section>
+
+<section class="band" id="valuation" style="background:var(--paper)"><div class="wrap">
+  <div class="sec-head"><h2>What the price already assumes</h2><p>A reverse DCF, rebuilt from my Excel model: instead of forecasting value, it solves for the five-year cash-flow growth that today's share price implies, then tests it against discount rate and terminal growth.</p></div>
+  <div class="tool" style="background:var(--bg)">
+    <div class="ctrl">
+      <div class="two">
+        <label for="px">Share price<input id="px" type="number" value="120" step="1" inputmode="decimal"></label>
+        <label for="sh">Shares (m)<input id="sh" type="number" value="65" step="1" inputmode="decimal"></label>
+        <label for="nd">Net debt (m)<input id="nd" type="number" value="400" step="10" inputmode="decimal"></label>
+        <label for="fcf">Free cash flow now (m)<input id="fcf" type="number" value="420" step="10" inputmode="decimal"></label>
+      </div>
+      <label for="w">WACC<output id="wo"></output><input type="range" id="w" min="6" max="12" step=".1" value="8.5"></label>
+      <label for="g">Terminal growth<output id="go"></output><input type="range" id="g" min="0" max="4" step=".1" value="2.5"></label>
+    </div>
+    <div>
+      <div class="sub">Implied five-year FCF growth</div>
+      <div class="big" id="ig"></div>
+      <div class="sub" id="ev"></div>
+      <div class="scroll" style="margin-top:16px"><table class="grid" id="sens"></table></div>
+      <p class="note">Hypothetical company, figures in millions. Rows: WACC; columns: terminal growth; the highlighted cell is the current setting.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="career"><div class="wrap">
+  <div class="sec-head"><h2>Career, entry by entry</h2><p>Open any entry for the detail.</p></div>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="creds">
+    <div><h3>Education</h3><p>B.Tech, Computer Science and Engineering (AI &amp; ML), SRM Institute of Science and Technology, Chennai, 2022 to 2026. CGPA 8.18.</p></div>
+    <div><h3>Presented and placed</h3><p>Presented EcoAvia, an aviation demand-forecasting study, at ICISC 2026. Placed 4th of 180 finalist teams at HackIIITD 2026.</p></div>
+    <div><h3>Certificates</h3><p>Financial Markets, Yale. Fundamentals of Quantitative Modeling, Wharton. Data Analytics for Digital Transformation, Dartmouth.</p></div>
+  </div>
+</div></section>
+
+<div class="stripe" aria-hidden="true"></div>
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2 style="color:var(--bg)">Let's talk about the plan.</h2><p style="margin-top:12px">Excel, Power BI, SQL and Python, with forecasting at the centre and the patience for detail that weekly trading demands.</p></div>
+  <div style="display:grid;gap:6px"><span>sarasharma2827@gmail.com</span><span>+91 74278 98175</span><a href="https://www.linkedin.com/in/sharmasara">linkedin.com/in/sharmasara</a></div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const pct=v=>(v>=0?'+':'')+(v*100).toFixed(1)+'%';
+
+/* trading desk */
+const plan={t:10000,c:14,u:1.8,a:95};
+const presets={plan:{t:10000,c:14,u:1.8,a:95},wet:{t:7600,c:16.2,u:1.85,a:96},tour:{t:13400,c:12.4,u:1.7,a:112},promo:{t:11800,c:17.5,u:2.15,a:78}};
+const names={t:'Traffic',c:'Conversion',u:'UPT',a:'AUR'};
+const fmt={t:v=>(+v).toLocaleString('en-GB'),c:v=>(+v).toFixed(1)+'%',u:v=>(+v).toFixed(2),a:v=>'£'+v};
+function setP(k){const p=presets[k];for(const d in p)$(d).value=p[d];document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));trade()}
+function trade(){
+  const v={};for(const d in plan){v[d]=+$(d).value;$(d+'o').textContent=fmt[d](v[d])}
+  const S=v.t*v.c/100*v.u*v.a,P=plan.t*plan.c/100*plan.u*plan.a,gap=S-P,L=Math.log(S/P);
+  $('sales').textContent=gbp(S);
+  $('vs').innerHTML=`Plan ${gbp(P)} · <span class="${gap>=0?'pos':'neg'}">${gap>=0?'+':'−'}${gbp(Math.abs(gap)).slice(1)} (${pct(S/P-1)})</span> · ATV ${gbp(v.u*v.a)}`;
+  const parts=Object.keys(plan).map(d=>({d,x:Math.abs(L)<1e-9?0:Math.log(v[d]/plan[d])/L*gap}));
+  const m=Math.max(1,...parts.map(p=>Math.abs(p.x)));
+  $('bars').innerHTML=parts.map(p=>{const w=Math.abs(p.x)/m*50;return `<div class="bar"><span>${names[p.d]}</span><div class="track"><i></i><span style="left:${p.x<0?50-w:50}%;width:${w}%;background:var(${p.x<0?'--wine':'--green'})"></span></div><output>${p.x<0?'−':'+'}${gbp(Math.abs(p.x)).slice(1)}</output></div>`}).join('');
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>setP(b.dataset.s)));
+['t','c','u','a'].forEach(d=>$(d).addEventListener('input',()=>{document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed','false'));trade()}));
+setP('tour');
+
+/* seasonality */
+const AP=[112,118,132,129,121,135,148,148,136,119,104,118,115,126,141,135,125,149,170,170,158,133,114,140,145,150,178,163,172,178,199,199,184,162,146,166,171,180,193,181,183,218,230,242,209,191,172,194,196,196,236,235,229,243,264,272,237,211,180,201,204,188,235,227,234,264,302,293,259,229,203,229,242,233,267,269,270,315,364,347,312,274,237,278,284,277,317,313,318,374,413,405,355,306,271,306,315,301,356,348,355,422,465,467,404,347,305,336,340,318,362,348,363,435,491,505,404,359,310,337,360,342,406,396,420,472,548,559,463,407,362,405,417,391,419,461,472,535,622,606,508,461,390,432];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const n=AP.length,tr=AP.map((_,i)=>{if(i<6||i>n-7)return null;let s=AP[i-6]/2+AP[i+6]/2;for(let j=-5;j<=5;j++)s+=AP[i+j];return s/12});
+const idx=MON.map((_,m)=>{const r=[];for(let i=m;i<n;i+=12)if(tr[i])r.push(AP[i]/tr[i]);return r.reduce((a,b)=>a+b,0)/r.length});
+const sm=idx.reduce((a,b)=>a+b,0)/12;for(let m=0;m<12;m++)idx[m]/=sm;
+const pts=tr.map((y,i)=>y?[i,y]:null).filter(Boolean),k=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/k,my=pts.reduce((a,p)=>a+p[1],0)/k;
+const sl=pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/pts.reduce((a,p)=>a+(p[0]-mx)**2,0),ic=my-sl*mx;
+const fc=MON.map((_,m)=>(ic+sl*(n+m))*idx[m]);
+const pk=idx.indexOf(Math.max(...idx));
+$('peak').textContent=MON[pk]+' '+idx[pk].toFixed(2);
+$('peakTxt').textContent=`${Math.round((idx[pk]-1)*100)}% above an average month; lowest is ${MON[idx.indexOf(Math.min(...idx))]}`;
+$('fcTot').textContent=Math.round(fc.reduce((a,b)=>a+b,0)).toLocaleString('en-GB');
+let view='all';
+const s=$('schart');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,ml=44,mr=14,mt=18,mb=30,iw=W-ml-mr,ih=H-mt-mb;if(iw<50)return;let h='';
+  if(view==='all'){const N=n+12,ymax=650,X=i=>ml+i/(N-1)*iw,Y=v=>mt+ih-v/ymax*ih;
+    for(let v=0;v<=600;v+=200)h+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${ml-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+    const step=W<520?3:1;for(let y=0;y<13;y+=step)h+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="middle">${W<520?"'"+String(49+y).slice(-2):1949+y}</text>`;
+    h+=`<rect x="${X(n-.5)}" y="${mt}" width="${X(N-1)-X(n-.5)}" height="${ih}" fill="var(--brass)" opacity=".1"/>`;
+    h+=`<path d="M${AP.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join('L')}" fill="none" stroke="var(--navy)" stroke-width="1.6"/>`;
+    h+=`<path d="M${pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--brass)" stroke-width="2.4"/>`;
+    h+=`<path d="M${X(n-1)},${Y(AP[n-1])}L${fc.map((v,m)=>X(n+m).toFixed(1)+','+Y(v).toFixed(1)).join('L')}" fill="none" stroke="var(--wine)" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+    h+=`<text x="${X(n-1)-8}" y="${mt+16}" text-anchor="end" style="fill:var(--wine)">1961 forecast →</text><text x="${X(60)}" y="${Y(tr[60])+26}" style="fill:var(--brass)">trend</text>`;
+  }else{const X=m=>ml+(m+.5)/12*iw,bw=iw/12*.6,lo=.7,hi=1.3,Y=v=>mt+ih-(v-lo)/(hi-lo)*ih;
+    h+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--brass)"/><text x="${ml-8}" y="${Y(1)+5}" text-anchor="end">1.00</text><text x="${ml-8}" y="${Y(1.2)+5}" text-anchor="end">1.20</text><text x="${ml-8}" y="${Y(.8)+5}" text-anchor="end">0.80</text>`;
+    idx.forEach((v,m)=>{h+=`<rect x="${X(m)-bw/2}" y="${Math.min(Y(v),Y(1))}" width="${bw}" height="${Math.abs(Y(v)-Y(1))}" fill="var(${v>=1?'--navy':'--wine'})"/><text x="${X(m)}" y="${H-8}" text-anchor="middle">${W<520?MON[m][0]:MON[m]}</text>`;if(W>=520)h+=`<text x="${X(m)}" y="${v>=1?Y(v)-6:Y(v)+16}" text-anchor="middle">${v.toFixed(2)}</text>`});
+  }
+  s.innerHTML=h};
+const ro=new ResizeObserver(draw);ro.observe(s);
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+
+/* reverse DCF */
+const evAt=(g,f,r,tg)=>{let v=0,c=f;for(let t=1;t<=5;t++){c*=1+g;v+=c/(1+r)**t}return v+c*(1+tg)/(r-tg)/(1+r)**5};
+const solve=(tgt,f,r,tg)=>{let lo=-.5,hi=1;if(r<=tg||f<=0)return NaN;for(let i=0;i<80;i++){const m=(lo+hi)/2;evAt(m,f,r,tg)<tgt?lo=m:hi=m}return(lo+hi)/2};
+function val(){const P=+$('px').value,S=+$('sh').value,D=+$('nd').value,F=+$('fcf').value,r=+$('w').value/100,tg=+$('g').value/100;
+  $('wo').textContent=(r*100).toFixed(1)+'%';$('go').textContent=(tg*100).toFixed(1)+'%';
+  const EV=P*S+D,g=solve(EV,F,r,tg);
+  $('ig').textContent=isFinite(g)?pct(g)+' a year':'Check inputs';
+  $('ev').textContent=`Enterprise value ${EV.toLocaleString('en-GB')}m = market cap ${(P*S).toLocaleString('en-GB')}m + net debt ${D.toLocaleString('en-GB')}m`;
+  const R=[r-.01,r-.005,r,r+.005,r+.01],T=[tg-.01,tg-.005,tg,tg+.005,tg+.01];
+  $('sens').innerHTML=`<thead><tr><th>WACC \\ TG</th>${T.map(t=>`<th>${(t*100).toFixed(1)}%</th>`).join('')}</tr></thead><tbody>`+R.map((rr,i)=>`<tr><th>${(rr*100).toFixed(1)}%</th>${T.map((t,j)=>{const x=solve(EV,F,rr,t);return `<td class="${i===2&&j===2?'hl':''}">${isFinite(x)?(x*100).toFixed(1)+'%':'n/a'}</td>`}).join('')}</tr>`).join('')+'</tbody>'}
+['px','sh','nd','fcf','w','g'].forEach(i=>$(i).addEventListener('input',val));val();
+
+/* career */
+const jobs=[
+ ['IIT Bombay','AI/ML Intern, Mumbai','Sept 2026 to present',['Curated, augmented and quality-checked 350+ datasets in two weeks.','Documented data-quality issues and prepared research-ready inputs.']],
+ ['NITI Aayog, Government of India','Data Management & Analysis Intern, New Delhi','Aug to Sept 2026',['Standardised 16 government datasets (900K+ records) in PostgreSQL into one consistent source for cross-source analysis.','Analysed 216 state-year observations across 36 States and UTs (2017 to 2022) to identify regional patterns; built three scoring models to prioritise cases.','Led a 5-member research team on financial-market trends, geopolitical events and climate shocks.']],
+ ['Defence Research & Development Organisation','AI Research Intern, Hyderabad','Jan to Jul 2026',['Defined measurable evaluation criteria (performance, reliability, latency) to compare model options and their trade-offs.']],
+ ['Fluentgrid Limited','Data Science Intern, Visakhapatnam','Jun to Sept 2025',['Analysed airline-passenger seasonality and built SARIMAX demand forecasts with trend decomposition and diagnostic checks.','Built reusable workflows for data preparation and forecast evaluation.']],
+ ['Inferrix Pvt. Ltd.','AI Intern, Noida','Jul to Sept 2024',['Prepared operational and weather data for an energy-optimisation model; the project reported a 15% reduction in energy consumption.','Documented results for technical and business stakeholders.']],
+ ['Projects','Excel, Power BI, SQL, Snowflake','Independent',['Reverse DCF valuation model in Excel: formula-driven, with a growth-rate solver and sensitivity analysis across discount rate and terminal growth.','AML transaction monitoring: risk-based alert prioritisation with a Power BI dashboard tracking alert volumes, risk categories and priorities.']]
+];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('jobs').innerHTML=jobs.map((j,i)=>`<details${i===1?' open':''}><summary><div><b>${esc(j[0])}</b><br><em>${esc(j[1])}</em></div><span>${esc(j[2])}</span></summary><ul>${j[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
+}
+</script>
+</body>
+</html>
